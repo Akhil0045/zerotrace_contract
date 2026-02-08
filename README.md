@@ -1,75 +1,128 @@
 Certificate of Data Destruction Validation System
-A Blockchain-based solution for generating, issuing, verifying, and downloading tamper-proof Certificates of Data Destruction. This system ensures that device destruction records are immutable and easily verifiable.
 
-🚀 Features
-Immutable Records: Uses Ethereum smart contracts to store certificate details (Device Serial, Model, Destruction Method).
-Decentralized Storage: Stores certificate PDFs on IPFS via Pinata for secure, distributed access.
-Dual Verification: Verify certificates by uploading the PDF or entering the Certificate ID.
-Easy Access: Download verified certificates directly from the verification page.
-Modern UI: Built with Streamlit for a responsive and intuitive user experience.
+A blockchain-based solution for generating, issuing, verifying, and downloading tamper-proof Certificates of Data Destruction.
+This system ensures device destruction records are immutable, transparent, and verifiable — ideal for audits and compliance.
+
+🔗 Repo: https://github.com/Akhil0045/zerotrace_contract/
+
+🚀 Key Features
+
+Immutable Records:
+All certificate metadata (Serial, Model, Method) is stored on the Ethereum blockchain.
+
+Decentralized Storage:
+Certificate PDFs are hosted on IPFS via Pinata for persistent and distributed access.
+
+Dual Verification:
+Certificates can be verified by:
+
+Certificate ID
+
+Uploading the certificate PDF
+
+Downloadable Certificates:
+Once verified, users can download the certificate directly.
+
+Streamlit UI:
+A modern, responsive interface built with Streamlit.
+
 🛠 Prerequisites
-Ensure you have the following installed:
 
-Node.js (v16+) & npm
+Install the following:
+
+Node.js (v16+)
+
 Python (v3.9+)
-Ganache CLI (Global install recommended)
+
+Ganache CLI
+
 npm install -g ganache-cli
+
 ⚙️ Installation & Setup
-Clone the Repository
+1️⃣ Clone the repository
+git clone https://github.com/Akhil0045/zerotrace_contract.git
+cd zerotrace_contract
 
+2️⃣ Python dependencies
 
-cd Certificate-Validation-System
-Install Python Dependencies It is recommended to use a virtual environment.
+Create a virtual environment optional but recommended:
 
 pip install -r application/requirements.txt
-Configure Environment Variables Create a .env file in the root directory (see .env.example or below):
 
-PINATA_API_KEY="<Your Pinata Key>"
+3️⃣ Configure environment variables
+
+Create a .env file in the root directory:
+
+PINATA_API_KEY="<Your Pinata API Key>"
 PINATA_API_SECRET="<Your Pinata Secret>"
 
-1. Start the Blockchain
-Start ganache-cli on port 8547.
-
+🔗 Blockchain Deployment
+4️⃣ Start Ganache (Local blockchain)
 ganache-cli -h 127.0.0.1 -p 8547
-> Note: We use port 8547 to avoid conflicts with other default services.
 
-2. Deploy Smart Contracts
-Use the manual deployment script to deploy contracts to the local blockchain.
+
+(Keep this terminal open — this simulates your blockchain)
+
+5️⃣ Deploy Smart Contracts
+
+In a separate terminal:
 
 python deploy_manual.py
-This script handles deployment and updates the deployment_config.json file automatically.
 
-3. Start the Web App
-Run the Streamlit application.
 
+This deploys your contract and updates deployment_config.json with the deployed address.
+
+🖥️ Running the App
+6️⃣ Start the UI
 python -m streamlit run application/app.py
+
 📖 Usage Guide
-Institute (Generator)
+🏢 For Certificate Generator
 
-Navigate to Generate Certificate.
-Enter Device Details:
+Go to Generate Certificate
+
+Enter:
+
 Device Serial Number
+
 Device Model
-Destruction Method (e.g., Shredding, Degaussing)
-Click Generate.
-Copy the Certificate ID once generated.
-Verifier
-Navigate to Verify Certificate.
-Choose verification method:
-By ID: Paste the Certificate ID.
-By PDF: Upload the certificate file.
-Click Validate.
-If valid, you will see the device details and a Download Certificate button.
+
+Destruction Method (e.g., Shredding)
+
+Click Generate
+
+Save the generated Certificate ID
+
+🔍 For Certificate Verifier
+
+Go to Verify Certificate
+
+Choose:
+
+By ID → Enter Certificate ID
+
+By PDF → Upload certificate
+
+Click Validate
+
+If valid: view details and download the certificate.
+
 🔧 Troubleshooting
-"Connection Refused" / Web3 Error:
+❌ Connection Refused / Web3 Error
 
-Ensure ganache-cli is running on port 8547.
-Run python deploy_manual.py again to ensure the app is pointing to the correct contract address.
-"Invalid Certificate ID":
+✔ Ensure Ganache is running on port 8547
+✔ Re-deploy:
 
-Ensure you are using a Certificate ID generated on the current running blockchain session. Restarting Ganache resets the chain.
-"Index Out of Range":
+python deploy_manual.py
 
-This issue has been fixed in the latest update. Ensure you have the latest streamlit_utils.py.
+❌ Invalid Certificate ID
+
+Certificate IDs are only valid for the current session of Ganache. If Ganache restarts, the chain resets.
+
+❌ Index Out of Range
+
+Fixed in latest versions — make sure your local copy has the latest streamlit_utils.py.
+
 📜 License
-This project is licensed under the MIT license.
+
+This project is licensed under the MIT License.
